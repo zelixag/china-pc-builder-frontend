@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* 导入思源黑体和IBM Plex Mono */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap');
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* 科技极简主义配色 */
+  --primary: #00D9FF; /* 电光蓝 */
+  --primary-foreground: #0F1419; /* 深灰黑 */
+  --sidebar-primary: #00D9FF;
+  --sidebar-primary-foreground: #0F1419;
+  --chart-1: #00D9FF;
+  --chart-2: #6C5CE7; /* 科技紫 */
+  --chart-3: #00D9FF;
+  --chart-4: #6C5CE7;
+  --chart-5: #FF6B6B; /* 警告橙 */
+  --radius: 0.5rem;
+  --background: #0F1419; /* 深灰黑 */
+  --foreground: #E8EAED; /* 浅灰 */
+  --card: #1A1F26; /* 卡片深灰 */
+  --card-foreground: #E8EAED;
+  --popover: #1A1F26;
+  --popover-foreground: #E8EAED;
+  --secondary: #2D3748; /* 次级深灰 */
+  --secondary-foreground: #E8EAED;
+  --muted: #4A5568; /* 中灰 */
+  --muted-foreground: #A0AEC0; /* 浅中灰 */
+  --accent: #00D9FF;
+  --accent-foreground: #0F1419;
+  --destructive: #FF6B6B;
+  --destructive-foreground: #0F1419;
+  --border: #2D3748;
+  --input: #2D3748;
+  --ring: #00D9FF;
+  --sidebar: #1A1F26;
+  --sidebar-foreground: #E8EAED;
+  --sidebar-accent: #00D9FF;
+  --sidebar-accent-foreground: #0F1419;
+  --sidebar-border: #2D3748;
+  --sidebar-ring: #00D9FF;
+}
+
+.dark {
+  /* 深色主题已是默认，这里保持一致 */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Sans SC', 'IBM Plex Mono', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'IBM Plex Mono', 'Noto Sans SC', sans-serif;
+    font-weight: 700;
+  }
+  code, pre {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  /* 科技极简主义特殊样式 */
+  button, [role="button"] {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  button:hover:not(:disabled) {
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1400px;
+    }
+  }
+
+  /* 科技极简主义组件 */
+  .tech-card {
+    @apply bg-card border border-border rounded p-4 transition-all duration-300;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .tech-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 8px 24px rgba(0, 217, 255, 0.15);
+  }
+
+  .tech-button {
+    @apply px-4 py-2 bg-primary text-primary-foreground rounded font-mono font-semibold transition-all duration-300;
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.2);
+  }
+
+  .tech-button:hover {
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.4);
+  }
+
+  .tech-input {
+    @apply bg-input border border-border rounded px-3 py-2 text-foreground font-mono transition-all duration-300;
+  }
+
+  .tech-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+  }
+
+  .glow-text {
+    color: var(--primary);
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+  }
+
+  .grid-container {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+  }
+}
